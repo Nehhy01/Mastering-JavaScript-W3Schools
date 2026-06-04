@@ -28,6 +28,22 @@
         document.getElementById("message").innerHTML = messa;
     })
   </script>
+
+  <script>
+    // HOW TO WRITE AJAX
+    // Method 1 using then()
+    fetch("myURL")
+    .then((object) => {object.json()})
+    .then((data) => {console.log("anything i want to do with my data")})
+
+    // Method 2 using async/await 
+    async function hh() {
+        let object = await fetch("myURL");
+        let data = await object.json()
+        return data;
+    }
+
+  </script>
   
 </body>
 

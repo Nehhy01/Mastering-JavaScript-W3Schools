@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Web APIs Challenge</title>
+  </head>
+  <body>
+    <h1>Geolocation API Challenge</h1>
+    <button id='getLocationButton'>Get Location</button>
+    <p id='locationDisplay'></p>
+    <script>
+        let completeData
+        fetch("https://api.ipstack.com/Paris")
+        .then(resp => resp.json())
+        .then(data => {
+            console.log("I reach here")
+            console.log(data)
+            completeData = data;
+        })
+      // Add your JavaScript code here
+      document.getElementById("getLocationButton").addEventListener("click", () => {
+          document.getElementById("locationDisplay").innerHTML = `'Latitude: ${completeData.Latitude}, Longitude: ${completeData.Longitude}`
+    })
+    </script>
+  </body>
+</html>
