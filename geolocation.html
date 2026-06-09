@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Web APIs Challenge</title>
+  </head>
+  <body>
+    <h1>Geolocation API Challenge</h1>
+    <button id='getLocationButton'>Get Location</button>
+    <p id='locationDisplay'></p>
+    <script>
+        document.getElementById("getLocationButton").addEventListener("click", () => {
+      // Add your JavaScript code here
+      navigator.geolocation.getCurrentPosition((position) => {
+        document.getElementById("locationDisplay").innerHTML = `'Latitude: ${position.coords.latitude}, Longitude: ${position.coords.longitude}`
+      })
+      
+    })
+    </script>
+  </body>
+</html>
